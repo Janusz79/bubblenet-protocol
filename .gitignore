@@ -1,0 +1,3 @@
+presenza/build/
+__pycache__/
+simulatore/risultati/*.json
