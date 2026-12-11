@@ -11,8 +11,8 @@ import math
 import random
 from dataclasses import dataclass, replace
 
-from conteggio import Parametri, Presenza
 from nucleo_c import LUOGO, NUCLEO, Nodo, config
+from presenza import Parametri, Presenza
 
 INIZIO_UNIX = 1_800_000_000
 

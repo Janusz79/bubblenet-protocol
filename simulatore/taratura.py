@@ -14,9 +14,9 @@ from pathlib import Path
 from statistics import mean, median
 
 import scenari
-from conteggio import Parametri, serve_conteggio
 from mondo import LUNGA_E_FORTE, LUNGA_PORTATA, NORMALE, PIU_FORTE, Radio
 from nucleo_c import DAVIDE, FISSO, TRICKLE, config
+from presenza import Parametri
 
 T_MAX = (15, 30)
 REGOLE = [("fisso", {"policy": FISSO, "t_max_ms": s * 1000}) for s in (1, 3, 5, 10, 15, 30)]
@@ -46,7 +46,6 @@ def prova_conferma(arg):
 
 
 def conferma(semi):
-    serve_conteggio()
     attese = (10, 30, 60, 120, 180)
     with ProcessPoolExecutor() as ex:
         tutto = list(ex.map(prova_conferma, [(s, k) for s in attese for k in range(1, semi + 1)], chunksize=4))
@@ -111,7 +110,6 @@ def corpo(semi):
 def main():
     if sys.argv[1:2] in (["corpo"], ["conferma"]):
         return (corpo if sys.argv[1] == "corpo" else conferma)(int(sys.argv[2]) if len(sys.argv) > 2 else 20)
-    serve_conteggio()
     semi = int(sys.argv[1]) if len(sys.argv) > 1 else 20
     with ProcessPoolExecutor() as ex:
         tutto = list(ex.map(prova, [(k, s) for k in range(len(REGOLE)) for s in range(1, semi + 1)], chunksize=4))

@@ -3,9 +3,9 @@ import math
 import random
 from statistics import mean, median
 
-from conteggio import CONTEGGIO, Parametri, serve_conteggio
 from mondo import Mondo, Persona
 from nucleo_c import INCONTRATO, SALUTATO, config
+from presenza import Parametri
 
 
 def _perc(v, q):
@@ -80,7 +80,6 @@ def _ospite(rng, entra, resta, largo, fondo):
 
 def locale(seme=1, cfg=None, gente=25, parametri=None, **k):
     """Un locale di 12 x 8 m: la gente arriva in 20 minuti, si muove, va via dopo 40-80."""
-    serve_conteggio()
     rng = random.Random(seme)
     ospiti, dentro = [], []
     for _ in range(gente):
@@ -118,7 +117,6 @@ def locale(seme=1, cfg=None, gente=25, parametri=None, **k):
 
 def catena(seme=1, cfg=None, gente=12, passo=9, **k):
     """Una fila: ognuno sente solo i vicini, nessuno vede dieci persone da solo."""
-    serve_conteggio()
     m = Mondo([Persona([(0, i * passo, 0), (1800, i * passo, 0)]) for i in range(gente)], seme, cfg, **k)
     visti, massimo = [], 0
     for t in range(60, 1801, 30):
@@ -132,7 +130,6 @@ def catena(seme=1, cfg=None, gente=12, passo=9, **k):
 
 def passanti(seme=1, cfg=None, gente=40, **k):
     """Tre amici fermi sul marciapiede e 40 passanti in mezz'ora: non deve nascere niente."""
-    serve_conteggio()
     rng = random.Random(seme)
     gruppo = [Persona([(0, x, 3), (2100, x, 3)]) for x in (0, 1, 2)]
     for _ in range(gente):
@@ -145,7 +142,6 @@ def passanti(seme=1, cfg=None, gente=40, **k):
 
 def due_gruppi(seme=1, cfg=None, **k):
     """Due gruppi lontani formano due bolle; poi il piu' piccolo raggiunge l'altro."""
-    serve_conteggio()
     rng = random.Random(seme)
     gente = []
     for _ in range(14):
@@ -166,7 +162,7 @@ SCENARI = {"coppia": coppia, "locale": locale, "catena": catena, "passanti": pas
 if __name__ == "__main__":
     import sys
     import time
-    for nome in sys.argv[1:] or (SCENARI if CONTEGGIO else ["coppia"]):
+    for nome in sys.argv[1:] or SCENARI:
         t0 = time.time()
         _, r = SCENARI[nome]()
         corte = {k: (f"mediana {median(v):.0f}, p95 {_perc(v, .95):.0f}, n {len(v)}" if v else "-")

@@ -7,7 +7,7 @@ Come fanno due o più piccoli dispositivi Bluetooth a capire, senza GPS, che i l
 BubbleNet nasce nel **2012** da un'idea di Davide Simoncini: le persone vicine formano una "bolla" che esiste solo
 finché stanno insieme. Negli appunti di quell'anno c'erano già i quattro stati, il conteggio a passaparola,
 l'intervallo che si adatta e le bolle genitore e figlia. Questo repository riprende quelle idee e le trasforma in una
-specifica, una libreria C e un simulatore.
+specifica, una libreria C, la logica di conteggio e un simulatore.
 
 > **Sperimentale.** Ha girato solo in simulazione: niente hardware vero, per ora, e nessuna revisione di sicurezza. Tutto può cambiare.
 
@@ -17,6 +17,7 @@ specifica, una libreria C e un simulatore.
 | --- | --- |
 | [`docs/protocollo.md`](docs/protocollo.md) | La specifica in italiano ([inglese](docs/protocol.md)) |
 | [`presenza/`](presenza) | La libreria di riconoscimento: un file C99, senza dipendenze, memoria dinamica o virgola mobile |
+| [`server/`](server) | La logica di riferimento che conta le persone e fa nascere e morire le bolle |
 | [`simulatore/`](simulatore) | Persone e radio simulate su cui gira la libreria C vera, con i risultati ottenuti finora |
 
 ## Due segnali
@@ -35,12 +36,13 @@ Servono Python 3.10 o successivo e un compilatore C (gcc, clang o Visual Studio 
 ```
 cd simulatore
 python -m unittest
-python scenari.py coppia
-python taratura.py corpo
+python scenari.py
 ```
 
-Il server che conta le persone non fa parte di questo repository. Gli scenari e i test che ne hanno bisogno vengono
-saltati o lo dicono. I risultati ottenuti con il server sono in `simulatore/risultati`.
+`scenari.py` prova una coppia, un locale affollato, una fila di persone, dei passanti e due gruppi che si fondono. I
+risultati raccolti finora sono in `simulatore/risultati`.
+
+La logica di conteggio non è un server in funzione: account, gestione delle chiavi e app non fanno parte di questo repository.
 
 ## Contribuire
 

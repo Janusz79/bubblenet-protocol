@@ -5,14 +5,11 @@ import struct
 import unittest
 
 import scenari
-from conteggio import CONTEGGIO, Parametri, Presenza
 from mondo import INIZIO_UNIX, Radio
 from nucleo_c import (ALLINEA, BOLLA, CERCA, CONFERMA, DAVIDE, ENTRATO, FISSO, INCONTRATO, LUOGO, NUCLEO, SALUTATO,
                       TRICKLE, USCITO, Nodo, config)
+from presenza import Parametri, Presenza, deriva_token
 
-if CONTEGGIO:
-    from presenza import deriva_token
-con_conteggio = unittest.skipUnless(CONTEGGIO, "serve la logica di conteggio del server")
 UNIX = INIZIO_UNIX * 1000
 K = [bytes([i + 1]) * 32 for i in range(60)]
 F = [bytes([i + 101]) * 32 for i in range(60)]  # firma
@@ -69,7 +66,6 @@ class Token(unittest.TestCase):
         atteso = hmac.new(K[0], b"bubblenet-nucleo" + struct.pack("<I", 12345), hashlib.sha256).digest()[:8]
         self.assertEqual(nodo(0).token(K[0], 12345, NUCLEO), atteso)
 
-    @con_conteggio
     def test_c_e_server_calcolano_lo_stesso_token(self):
         self.assertEqual(nodo(0).token(K[0], 12345), deriva_token(K[0], 12345))
 
@@ -237,7 +233,6 @@ class Stati(unittest.TestCase):
                 nodo(0, **c)
 
 
-@con_conteggio
 class Server(unittest.TestCase):
     T = float(INIZIO_UNIX)
 
@@ -338,13 +333,11 @@ class Insieme(unittest.TestCase):
         self.assertEqual(sum(r["mancati"] for r in esiti), 0)
         self.assertLessEqual(sum(r["sfarfalli"] for r in esiti), 3)  # su 120 incontri
 
-    @con_conteggio
     def test_passanti_non_fanno_bolla(self):
         # rara, non impossibile: con 60 s di conferma ne abbiamo vista 1 su 100 semi (taratura.py conferma)
         nate = sum(scenari.passanti(seme)[1]["bolle"] > 0 for seme in range(1, 41))
         self.assertLessEqual(nate, 1)
 
-    @con_conteggio
     def test_locale_una_bolla_che_nasce_e_muore(self):
         _, r = scenari.locale(2)
         self.assertEqual((r["bolle"], r["vive_alla_fine"]), (1, 0))

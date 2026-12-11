@@ -7,7 +7,7 @@ How two or more small Bluetooth devices can tell, without GPS, that their owners
 BubbleNet started in **2012** as an idea by Davide Simoncini: people who are near each other form a "bubble" that exists
 only while they are together. The notes from that year already had the four states, the count passed from device to
 device, the adaptive interval and the parent and child bubbles. This repository picks those ideas up again and turns
-them into a specification, a C library and a simulator.
+them into a specification, a C library, the counting logic and a simulator.
 
 > **Experimental.** It has only run in simulation: no real hardware yet, no security review. Anything may change.
 
@@ -17,6 +17,7 @@ them into a specification, a C library and a simulator.
 | --- | --- |
 | [`docs/protocol.md`](docs/protocol.md) | The specification, in English ([Italian](docs/protocollo.md)) |
 | [`presenza/`](presenza) | The recognition library: one C99 file, no dependencies, no dynamic memory, no floating point |
+| [`server/`](server) | The reference logic that counts people and creates and ends bubbles |
 | [`simulatore/`](simulatore) | Simulated people and radio running the real C library, with the results so far |
 
 Code comments, names and simulator output are in Italian.
@@ -37,12 +38,13 @@ You need Python 3.10 or later and a C compiler (gcc, clang or Visual Studio Buil
 ```
 cd simulatore
 python -m unittest
-python scenari.py coppia
-python taratura.py corpo
+python scenari.py
 ```
 
-The server that counts people is not part of this repository. The scenarios and tests that need it are skipped or say
-so. The results obtained with it are in `simulatore/risultati`.
+`scenari.py` runs a couple, a crowded venue, a chain of people, passers-by and two groups that merge. The results
+collected so far are in `simulatore/risultati`.
+
+The counting logic is not a running server: accounts, key management and the apps are not part of this repository.
 
 ## Contributing
 
